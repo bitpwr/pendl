@@ -1,3 +1,10 @@
+## [0.14.1] - 2026-11-29
+
+### 🧹 Maintenance
+
+- added CLAUDE.md (`d97e802`)
+- bump postgis to 18-3.7 (`93d4d66`)
+
 ## [0.14.0] - 2026-11-18
 
 ### ✨ Features
