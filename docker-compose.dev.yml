@@ -1,6 +1,8 @@
 services:
   postgres:
-    image: postgis/postgis:16-3.4
+    # Multi-arch (amd64 + arm64) build for native Apple Silicon; prod uses postgis/postgis:18-3.7.
+    # Bump to 18-3.7 here once imresamu/postgis publishes it.
+    image: imresamu/postgis:18-3.6
     container_name: pendl-postgres-dev
     environment:
       POSTGRES_USER: ${DB_USER:-}
@@ -9,7 +11,7 @@ services:
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
       - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init.sql
     restart: unless-stopped
     healthcheck:

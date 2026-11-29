@@ -99,7 +99,7 @@ export type AgencyId = (typeof INCLUDED_AGENCY_IDS)[number];
 
 - **Runtime**: Node.js 22+ with TypeScript
 - **Framework**: Next.js 16 (App Router)
-- **Database**: PostgreSQL 16 with PostGIS extension
+- **Database**: PostgreSQL 18 with PostGIS extension
 - **Cache**: Redis 7+
 - **GTFS Parsing**: `protobufjs` for GTFS-realtime protobuf + custom CSV parser for static
 - **Scheduler**: Node-cron or BullMQ for worker scheduling
@@ -853,9 +853,9 @@ services:
       - redis
 
   postgres:
-    image: postgis/postgis:16-3.4
+    image: postgis/postgis:18-3.7
     volumes:
-      - pendl_db:/var/lib/postgresql/data
+      - pendl_db:/var/lib/postgresql
       - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init.sql
 
   redis:

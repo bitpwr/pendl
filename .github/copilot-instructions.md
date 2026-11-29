@@ -11,7 +11,7 @@ Realtime vehicle positions and trip updates are fetched by the background-worker
 - **Framework**: Next.js 16 with App Router
 - **Language**: TypeScript
 - **UI**: React 19, Tailwind CSS 4, shadcn/ui components
-- **Database**: PostgreSQL 16 with PostGIS extension
+- **Database**: PostgreSQL 18 with PostGIS extension
 - **Caching**: Redis 7 (for realtime data)
 - **Testing**: Vitest
 - **Code Style**: Prettier (tabWidth: 2, useTabs: false)

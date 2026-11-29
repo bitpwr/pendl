@@ -41,7 +41,7 @@ services:
       - pendl_net
 
   postgres:
-    image: postgis/postgis:16-3.4
+    image: postgis/postgis:18-3.7
     container_name: pendl-postgres
     depends_on:
       postgres-init:
@@ -51,7 +51,7 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD:-}
       POSTGRES_DB: ${DB_NAME:-}
     volumes:
-      - pendl_db:/var/lib/postgresql/data
+      - pendl_db:/var/lib/postgresql
       - pendl_db_init:/docker-entrypoint-initdb.d:ro
     restart: unless-stopped
     networks:
